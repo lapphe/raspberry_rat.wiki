@@ -3,7 +3,7 @@ Before you add the operating system to the SD card, you will need to make sure i
 ## SD cards 32 GB or less
 1. Insert your SD card into your PC.  
 2. Reformat the card to the FAT file system:  
-###Windows  
+### Windows  
 - Open "My Computer" and find the SD card drive. 
 - Right click the SD card drive and select "Format"
 - Select "FAT" under "File System"
