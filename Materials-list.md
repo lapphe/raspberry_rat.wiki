@@ -7,7 +7,7 @@ I use the raspberry pi 3B+ models, but other models will work
 There are two camera options: the regular camera (filters infrared light) or the Raspberry Pi Camera Module 2 NoIR (which does not filter infrared light). Which camera you should select depends largely on your recording conditions. The NoIR camera allows you to record under infrared light, which is best for recording during the dark phase. It can also record under white light, however the recordings will appear slightly discolored. The normal camera records best under bright white light. 
 
 3. Power cord for the raspberry pi  
-Power cords often need to be purchased separately, unless you buy a kit that includes one. There is no physical power button on the pis, so you may want to consider purchasing a power cord that comes with a button switch to control the power so you can easily turn the pi on without having to physically unplug/replug it into the power outlet.
+Power cords often need to be purchased separately, unless you buy a kit that includes one. There is no physical power button on the pis, so you may want to consider purchasing a power cord that comes with a button switch to control the power so you can easily turn the pi on without having to physically unplug/replug it into the power outlet. All models use a micro USB power supply except for the Model 4 B and Pi 400 which use type C power supply. 
 
 4. Case for the raspberry pi  
 The pi computer does not come with a case, but there are several options for cases that can be purchased separately. Make sure it is built for your raspberry pi model. I recommend getting one with a place to hold the camera/hole for the lens.
@@ -15,5 +15,11 @@ The pi computer does not come with a case, but there are several options for cas
 5. Mini SD card  
 The operating system for the pi lives on an SD card. 8GB is recommended as the minimum SD card size, however, you may wish to purchase a larger card if you plan to record long videos at high resolution. I have found that 32 GB is sufficient to record one 90 minute black and white recording at 1280 x 768 resolution. 
 
-6. Optional: mount/tripod to hold pi during recordings, extension cords, power strips, infrared lights  
-You may need additional equipment depending on your set up
+6. Personal computer  
+This is required for the initial set up and for remote access to the pis.
+
+7. Required for pi set up only: display, mouse, and keyboard.  
+The display needs to have an HDMI connection and the mouse and keyboard must connect via USB. 
+
+8. Optional for recording: mount/tripod to hold pi during recordings, extension cords, power strips, infrared lights, portable touchscreen monitor  
+You may need additional equipment depending on your set up. A portable touchscreen monitor can be helpful for adjusting camera views more easily when setting up the pis for recording. 
