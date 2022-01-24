@@ -1,7 +1,7 @@
 You will need to purchase several things to get started. Below is a list of materials I used. Of course, you are welcome to make substitutions to meet your needs. 
 
 1. Raspberry pi computer   
-I use the raspberry pi 3B+ models, but other models will work
+I use the raspberry pi 3B+ models, but other models will work.
 
 2. Raspberry Pi Camera Module 2  
 There are two camera options: the regular camera (filters infrared light) or the Raspberry Pi Camera Module 2 NoIR (which does not filter infrared light). Which camera you should select depends largely on your recording conditions. The NoIR camera allows you to record under infrared light, which is best for recording during the dark phase. It can also record under white light, however the recordings will appear slightly discolored. The normal camera records best under bright white light. 
