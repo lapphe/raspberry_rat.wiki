@@ -1,4 +1,3 @@
-# Materials  
 You will need to purchase several things to get started. Below is a list of materials I used, although you are welcome to make substitutions to meet your needs. 
 
 1. Raspberry pi computer   
