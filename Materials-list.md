@@ -12,8 +12,8 @@ Power cords often need to be purchased separately, unless you buy a kit that inc
 4. Case for the raspberry pi  
 The pi computer does not come with a case, but there are several options for cases that can be purchased separately. Make sure it is built for your raspberry pi model. I recommend getting one with a place to hold the camera/hole for the lens.
 
-5. Mini SD card  
-The operating system for the pi lives on an SD card. 8GB is recommended as the minimum SD card size, however, you may wish to purchase a larger card if you plan to record long videos at high resolution. I have found that 32 GB is sufficient to record one 90 minute black and white recording at 1280 x 768 resolution. 
+5. Micro SD card  
+The operating system for the pi lives on an SD card. 8GB is recommended as the minimum SD card size, however, you may wish to purchase a larger card (up to 256GB) if you plan to record long videos at high resolution. I have found that 32 GB is sufficient to record one 90 minute black and white recording at 1280 x 768 resolution. 
 
 6. Personal computer  
 This is required for the initial set up and for remote access to the pis.
