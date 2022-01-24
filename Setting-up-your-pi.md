@@ -8,3 +8,19 @@ Before you add the operating system to the SD card, you will need to make sure i
 - Right click the SD card drive and select "Format"
 - Select "FAT" under "File System"
 
+### Mac os
+
+## SD cards larger than 32 GB
+1. Download rufus
+
+# Add raspberry pi operating system to the SD card
+
+# Set up NOOBs
+## 
+
+
+# Enable camera
+
+# Get updates
+
+# Connect to wireless network
