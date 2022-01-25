@@ -24,4 +24,4 @@ The display needs to have an HDMI connection and the mouse and keyboard must con
 8. Optional for recording: mount/tripod to hold pi during recordings, extension cords, power strips, infrared lights, portable touchscreen monitor  
 You may need additional equipment depending on your set up. A portable touchscreen monitor can be helpful for adjusting camera views more easily when setting up the pis for recording. 
 
-[[/images/VNC 1.jpg|ALT TEXT]]
+[[images/VNC1.jpg|ALT TEXT]]
