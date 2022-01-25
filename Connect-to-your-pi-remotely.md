@@ -2,7 +2,7 @@ Pi computers can be accessed remotely, meaning you can control many pis from a s
 
 1. Install VNC viewer on your PC that will be used to control the pis. Download [here.](https://www.realvnc.com/en/connect/download/viewer/)
 
-2. Make sure your PC is connected to the same network as the pi you are trying to access remotely. 
+2. Make sure your PC is connected to the same network as the pi you are trying to access remotely. You can be connected to the same network through a VPN.
 
 3. Power on the pi if it is not turn on yet. Check your email for the ip address. 
 
