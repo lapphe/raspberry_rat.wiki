@@ -28,12 +28,60 @@ _Before_ connecting the power cord and booting the pi:
 3. Place the pi and camera in it's case. 
 4. Insert the SD card into the SD card slot located on the back of the pi.  
 5. Connect the mouse and keyboard to the USB ports. Connect the display to the pi using an HDMI cable.  
-6. **Last,** connect the power cord to the pi. Switch it on if needed. This will boot the pi.  
+6. **Last,** connect the power cord to the pi. Press the power button on the power cord if needed. The pi will boot upon receiving power.  
+    _Note: There is no power button on the pis. Simply connect to power to turn them on.  
+     A red led indicates that the pi is receiving power. This light will stay on even after shutting down the pi.  
+     A green light (steady or blinking) indicates that the pi is running._  
 
 # Set up desktop
+1. The pi will take a few minutes to fully boot. Be patient!  
+2. A Welcome box will pop up. Click "Next" and follow prompts to set the country, language, and time zone information.
+3. Click "Next" and follow prompts to change the password.  
+   _Note: the default username is "pi" and the default password is "raspberry"_  
+4. Follow prompt to connect to a wifi network. 
+  _Note:_
+5. If internet connection was successful, follow prompt to update and check the operating system and applications.  
+   _Note: This will take several minutes to complete._
 
-# Enable camera
+## Connecting to iot network-----------
 
-# Get updates
+## Enable camera
+1. Open the terminal and type:  
+   `sudo raspi-config`  
+2. Use the arrow keys to select "Interface options" and press enter.  
+3. Select option 1, "Legacy Camera", and press Enter
+4. Highlight "Yes" and press Enter to enable legacy camera support. 
+5. Press tab and the right arrow key to highlight "Finish". Press Enter to exit.  
+  _Wait to reboot, we will do that in a second after making more changes._
 
-# Connect to wireless network
+## Enable VNC for remote access to the pis. 
+1. Click the raspberry in the top left corner of the screen to get to a dropdown menu of applications. 
+2. Highlight Preferences, then Raspberry Pi Configuration.
+3. Go to the "Interfaces" tab. 
+4. Switch "VNC" to "enable".
+
+## Reboot
+Select "Logoff" from raspberry pi menu, then select "Reboot".
+_OR_ 
+Open the terminal and type
+`sudo reboot`
+
+## More updates
+In terminal, type
+`sudo apt update`
+`sudo apt clean`
+
+## Install trash client
+Recordings often take up large amounts of space on the pi, so it is often handy to have a short cut for emptying the trash can to clear space quickly. 
+In terminal, type  
+`sudo apt install trash-cli`  
+After installation, you can empty the trash quickly in terminal using   
+`trash-empty`
+
+## Create a "Logs" folder
+Some of the scripts create a log file to document the progress of recordings, video conversion, or video uploads to the cloud. To be able to create those files, we need to create a "Logs" folder in the "Documents" directory. 
+1. Open the File explorer by clicking the Folder icon on the top on the desktop. 
+2. Add a folder and rename it "Logs"
+ 
+# Set up the pi to send it's IP address upon start up
+
