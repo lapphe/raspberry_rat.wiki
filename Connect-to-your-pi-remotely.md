@@ -7,11 +7,10 @@ Pi computers can be accessed remotely, meaning you can control many pis from a s
 3. Power on the pi if it is not turned on yet. Check your email for the ip address. 
 
 4. Open VNC viewer. Enter the ip address in the search bar in the VNC viewer.  
-The first time connecting, a box will pop up asking you to confirm identity. Press Continue.
-![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/VNC1.jpg)
+ 
+    ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/VNC1.png)
 
 5. The first time you connect, a box will pop up asking you to confirm identity. Press Continue.   
-![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/VNC%202.jpg)  
 
 6. A box will then pop up asking for login info. Enter the username and password when setting up the pi. If you did not make any changes, enter the default username "pi" and default password "raspberry". Check the “Remember password” box for easy access.   
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/VNC%203.jpg)    
