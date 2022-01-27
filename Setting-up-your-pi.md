@@ -34,9 +34,12 @@ _Before_ connecting the power cord and booting the pi:
 
 # Set up desktop
 1. The pi will take a few minutes to fully boot. Be patient!  
+  
 2. A Welcome box will pop up. Click "Next" and follow prompts to set the country, language, and time zone information.
+  
 3. Click "Next" and follow prompts to change the password.  
    _Note: the default username is "pi" and the default password is "raspberry"_  
+  
 4. Follow prompt to connect to a wifi network. 
   _Note: If you are attempting to connect to a wifi network that requires you to login/authenticate before accessing the network, you may have trouble connecting your pi. Please see the note in the next section for help connecting._   
 
@@ -49,7 +52,7 @@ Networks requiring authentication using WPA2 enterprise can be more complicated 
   To find out your device's MAC address, open terminal and type  
   `ifconfig`  
 The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
-  _ The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
+  _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
 Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered.  
 To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
 
@@ -72,12 +75,12 @@ The default camera stack has recently changed for raspberry pis to the open-sour
 ## Reboot
 Select "Logoff" from raspberry pi menu, then select "Reboot".
 _OR_ 
-Open the terminal and type
+Open the terminal and type  
 `sudo reboot`
-
+  
 ## More updates
-In terminal, type
-`sudo apt update`  
+In terminal, type  
+`sudo apt update`    
 `sudo apt clean`  
 
 ## Install trash client
@@ -105,9 +108,9 @@ e.g.  `this_pi = 'Pi_5' #enter the name/number of this pi computer here (helpful
   
 line 23-25: Similar to above, fill in your email address and password in the appropriate places. The email_user and email_send should be the same address.
 
-e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
-     `email_password = 'tHisIsmYpaSswoRd' #enter your email password here`
-     `email_send = 'hannahs_email@gmail.com' #enter your email address again here`
+e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`  
+     `email_password = 'tHisIsmYpaSswoRd' #enter your email password here`  
+     `email_send = 'hannahs_email@gmail.com' #enter your email address again here`  
 
 5. Save the script. 
 6. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
@@ -116,23 +119,25 @@ e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
  ---------->IP image 
 Now that the script is up and running, we need to make a few changes on the pi to tell it to execute the script automatically on start up. 
 9. Save the script and close the program editor.  
-10. In terminal, type  
+10. In terminal, type   
 `sudo nano /etc/rc.local`  
 and press Enter. This will open a window with some editable text. 
 11. Add the lines below exactly as written to the end of the file. See the image for comparison.   
   
-`sleep 30`  
-`_IP=$(hostname -I) || true`   
-`if [ "$_IP" ]; then`  
-`  printf "My IP address is %s\n" "$_IP"`  
-`  python /home/pi/ip.py`  
-`fi`  
-`exit 0`
+  `sleep 30`  
+  `_IP=$(hostname -I) || true`   
+  `if [ "$_IP" ]; then`  
+  `  printf "My IP address is %s\n" "$_IP"`  
+  `  python /home/pi/ip.py`  
+  `fi`  
+  `exit 0`
 
-12. Save and exit the editor: ctrl+x, y
+12. Save and exit the editor: ctrl + x, y
 13. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
 In terminal, type  
 `sudo reboot`  
 OR  Menu>Logout>Reboot
 Check that you receive the email. This could a take a few minutes after the pi is rebooted. 
+
+_Pro tip: If you are putting together an army of pis for recording, you can do the above steps once for the first pi, then copy the now-customized image of the operating system from the first pi onto to your pc. Then, use your custom image to flash on to the SD cards for the other pis using a third party utility such as rufus. This can save you a lot of set up time if you have a lot of pis!_ 
  
