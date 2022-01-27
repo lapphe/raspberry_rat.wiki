@@ -1,0 +1,43 @@
+The instructions below will walk you through how to set up your pi to run the record_convert_upload.py file. This script allows you to record a video, immediately convert it to mp4 format, then automatically upload it to a cloud location you specify and delete the video from the pi. 
+
+# Install mp4 converter
+We will use MP4box to convert the h264 files to mp4 files.  
+To install MP4Box, open terminal and type  
+`sudo apt install -y gpac'  
+That's it!
+
+# Set up cloud uploader  
+This script uses [rclone](https://rclone.org/) to enable files transfer between the pi and various cloud locations. It supports many popular cloud storage providers including Google drive, Dropbox, and Amazon Drive. Below are instructions for setting up a connection to a google drive account, but the set up for other cloud storage providers is very similar.
+1. Install rclone. In terminal, type  
+`curl https://rclone.org/install.sh | sudo bash`   
+You should see a message telling you rclone has been successfully installed  
+2. Configure your cloud storage location
+In terminal, type   
+`rclone config`  
+This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.   
+Type `n` for new remote  
+Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.
+A list of storage providers be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive
+It will ask for a client_id. Leave blank  
+It will ask for a client_secret. Leave blank  
+It will ask for the "scope". enter `1`  
+It will ask for the root folder id. Leave blank  
+It will ask for the service__account_file. Leave blank  
+Type `n` to skip editing the advanced config options.
+Type `y` to use auto config.  
+rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"
+If all goes well, you should see a page like the one below  
+------> SUCCESS
+Back in the terminal, type `n` when asked to configure as a shared drive.
+Type `y` to finish your rclone configuration. 
+Type `q` to quit the interactive rclone session.
+  
+# Add your rclone info to script
+You will now need to make a few changes to the recording_convert_upload.py file to make it work with your new rclone configuration. 
+1.  Double click the recording_convert_upload.py file to open it in a program editor.  
+2.  Edit line 13 to set rclone config to the name of the rclone cloud configuration you just made  
+e.g. `rclone_config = 'hannah_drive'`  
+_Optional:_ If you want to upload to a specific directory/folder in your cloud location, you can do that by using a colon and then entering the path to the location.  
+e.g. To upload video to the "Recordings" folder on my google drive:  `rclone_config = 'hannah_drive:Recordings/`
+
+ 
