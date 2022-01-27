@@ -51,3 +51,8 @@ Note: Occasionally, you may see an error message indicating that it was unable t
 --------> token fail pic  
 This usually happens when the connection hasn't been used in awhile. You can solve this problem by reopening the interactive rclone config session and editing your existing setup. This will take you through the steps similar to those described above and will refresh the token to fix the problem. 
  
+# Cloud upload only
+The cloud_upload.py file allows you to upload all the videos currently in your pi's "Videos" folder to your cloud location.  
+To use this script, simply enter your rclone config name in line 7 the same way described above.  
+e.g. `rclone_config = 'hannah_drive:Recordings/' #edit to specify your rclone configurated cloud storage location`  
+Press the green play button to run the script.  
