@@ -5,7 +5,7 @@ You will need the video_recording.py file on your pi. You can download it direct
 # How to record  
 1. Double click the “video_recording.py” file on the desktop. This will open the recording script in a program editor.  
 
-2. Make changes to the variables at the top of the script as needed.
+2. Make changes to the variables at the top of the script as needed.  
 `this_pi` → this is where you should enter the subject id or other identifying information for the video. This info will appear in the text annotation in the video and as part of the video file name. Use single quotation marks.
 
 'brightness'/'contrast' → a value between 0 and 100. 50 is usually a good starting point for most light conditions. Adjust as needed.  
@@ -47,7 +47,7 @@ By default, the recording will contain a bar of text with the defined recording 
  `#camera.annotate_text = this_pi + ' ' + d2'  
  `#camera.annotate_background = False'  
 
-# Tips for getting the camera position correct prior to headless recording  
+# Tips for adjusting camera view with headless pis
 Unfortunately, you are only able to see the camera preview of the recording when you have a display attached to the pi directly. Pi cameras do not come with a viewfinder, so it can be challenging to get the perfect camera view in the lab setting. I've come up with two solutions to address this problem, described below. Once you have the camera view you need, I highly recommend marking locations of the camera mount, cages, testing equipment, and anything else that might get moved between recordings so you don't have to retest the camera view for every recording. 
 
 ## Option 1: Short recordings
