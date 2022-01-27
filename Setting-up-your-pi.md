@@ -1,5 +1,5 @@
 # Format SD card
-Before you add the operating system to the SD card, you will need to make sure it is formatted correctly.  See more information on SD cards for raspberry pis [here. ](https://www.raspberrypi.com/documentation/computers/getting-started.html#sd-cards)
+The Raspberry Pi operating system runs off an SD card, so the first thing you'll need to do is prepare the SD card. You will need to format the SD card before adding the operating system.  See more information on SD cards for raspberry pis [here. ](https://www.raspberrypi.com/documentation/computers/getting-started.html#sd-cards)
 ## SD cards 32 GB or less
 Insert your SD card into your PC.  
 ### Windows  
@@ -38,16 +38,20 @@ _Before_ connecting the power cord and booting the pi:
 3. Click "Next" and follow prompts to change the password.  
    _Note: the default username is "pi" and the default password is "raspberry"_  
 4. Follow prompt to connect to a wifi network. 
-  _Note: If you are attempting to connect to a wifi network that requires you to login/authenticate before accessing the network, you may have trouble connecting your pi. WPA2 enterprise can make it very hard to connect. Some instructions for connecting to a WAP2 enterprise [here. ](https://forums.raspberrypi.com/viewtopic.php?t=261526)  
-   Another option is to connect to a iot network if one is available. To do this, you may need to first register your device with the institution and supply your pi's MAC address. After registering, you will receive a password for the iot network specific to your device._  
-  _To find out your device's MAC address:  
-  Open terminal and type
-  `ifconfig`
+  _Note: If you are attempting to connect to a wifi network that requires you to login/authenticate before accessing the network, you may have trouble connecting your pi. Please see the note in the next section for help connecting._   
 
 5. If internet connection was successful, follow prompt to update and check the operating system and applications.  
    _Note: This will take several minutes to complete._
 
-## Connecting to iot network-----------
+## Troubleshooting network connection  
+Networks requiring authentication using WPA2 enterprise can be more complicated to connect to. Some instructions for connecting to a WAP2 enterprise can be found [here. ](https://forums.raspberrypi.com/viewtopic.php?t=261526)  
+   Another option is to connect to a iot network if one is available. To do this, you may need to first register your device with the institution and supply your pi's MAC address.  
+  To find out your device's MAC address, open terminal and type  
+  `ifconfig`  
+The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
+  _ The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
+Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered.  
+To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
 
 ## Enable camera
 The default camera stack has recently changed for raspberry pis to the open-source libcamera stack. However, these scripts were written before the switch, so we need to enable the legacy camera option in order for recording scripts to work.  
@@ -88,5 +92,8 @@ Some of the scripts create a log file to document the progress of recordings, vi
 1. Open the File explorer by clicking the Folder icon on the top on the desktop. 
 2. Add a folder and rename it "Logs"
  
-# Set up the pi to send it's IP address upon start up
-
+# Prepare your pi to be headless
+A major advantage of using pi's for behavior recordings is the ability to control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static so they may change after a reboot. This means you would no longer be able to gain remote access to the pi and would need to reconnect it to a display to learn the ip address. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you it's ip address upon start up.  
+1. Download the "ip.py" script from this git repo (found under "Code")to your pi. You can do this by downloading directing using the internet browser on the pi, or putting it on a flash drive and transferring it to the pi. 
+2.  
+ 
