@@ -16,21 +16,21 @@ In terminal, type
 `rclone config`  
 This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.   
 Type `n` for new remote  
-Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.
-A list of storage providers be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive
+Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.  
+A list of storage providers be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive.  
 It will ask for a client_id. Leave blank  
 It will ask for a client_secret. Leave blank  
 It will ask for the "scope". enter `1`  
 It will ask for the root folder id. Leave blank  
 It will ask for the service__account_file. Leave blank  
-Type `n` to skip editing the advanced config options.
+Type `n` to skip editing the advanced config options.  
 Type `y` to use auto config.  
-rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"
-If all goes well, you should see a page like the one below  
-------> SUCCESS
-Back in the terminal, type `n` when asked to configure as a shared drive.
-Type `y` to finish your rclone configuration. 
-Type `q` to quit the interactive rclone session.
+rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
+If all goes well, you should see a page like the one below    
+------> SUCCESS  
+Back in the terminal, type `n` when asked to configure as a shared drive.  
+Type `y` to finish your rclone configuration.  
+Type `q` to quit the interactive rclone session.  
   
 # Add your rclone info to script
 You will now need to make a few changes to the recording_convert_upload.py file to make it work with your new rclone configuration. 
@@ -42,5 +42,9 @@ e.g. To upload video to the "Recordings" folder on my google drive:  `rclone_con
 
 # Run the script!
 Edit the variables at the top of the script as described under the "Record videos" wiki page.  
-When you are ready to record, press the green play button on the top of the the window. AS it's running, the program will update you on which step it is on. 
+When you are ready to record, press the green play button on the top of the the window. AS it's running, the program will update you on which step it is on. If all goes well, the recording will automatically convert to an mp4, upload to the cloud, and deletes itself from the pi to make room for the next recording. If any of these steps is unsuccessful, you should see a message telling you what went wrong.  
+
+Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
+--------> token fail pic  
+This usually happens when the connection hasn't been used in awhile. You can solve this problem by reopening the interactive rclone config session and editing your existing setup. This will take you through the steps similar to those described above and will refresh the token to fix the problem. 
  
