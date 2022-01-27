@@ -6,31 +6,29 @@ You will need the video_recording.py file on your pi. You can download it direct
 1. Double click the “video_recording.py” file on the desktop. This will open the recording script in a program editor.  
 
 2. Make changes to the variables at the top of the script as needed.  
-`this_pi` → this is where you should enter the subject id or other identifying information for the video. This info will appear in the text annotation in the video and as part of the video file name. Use single quotation marks.
-
-'brightness'/'contrast' → a value between 0 and 100. 50 is usually a good starting point for most light conditions. Adjust as needed.  
-  
-'recording_length' → length of the entire recording in seconds. I suggest adding more time than you need. However, you must decide ahead of time how long the recording will be and it will need to run for the entire duration. You can’t stop a recording part way through without losing that data.  
-  
+`this_pi` → this is where you should enter the subject id or other identifying information for the video. This info will appear in the text annotation in the video and as part of the video file name. Use single quotation marks.  
+`brightness`/`contrast` → a value between 0 and 100. 50 is usually a good starting point for most light conditions. Adjust as needed.  
+`recording_length` → length of the entire recording in seconds. I suggest adding more time than you need. However, you must decide ahead of time how long the recording will be and it will need to run for the entire duration. You can’t stop a recording part way through without losing that data.  
 E.g.  to record subject 20 for 1 minute:  
-'this_pi = ‘subject_20’'   
-'brightness = 50'  
-'contrast = 50'  
-'recording_length = 60'
+`this_pi = ‘subject_20’`   
+`brightness = 50`  
+`contrast = 50`  
+`recording_length = 60`
 
-3. Press the green play button at the top of the window to run the script when you are ready to record. Your recording will appear in the "Videos" folder. 
+3. Press the green play button at the top of the window to run the script when you are ready to record. Your recording will appear in the "Videos" folder.   
    _The script will print “Starting recording” when recording begins and “Finished recording” when it’s done. Do not interrupt the program while recording is in progress or you will lose that data._  
-
-Recording notes: 
-* It is always a good idea to check the space left on your pi before starting a recording to make sure you have enough room for the video.  
-* Videos can be transferred to cloud servers by opening Chromium (blue globe icon at the top of the desktop) internet browser, logging into the cloud storage website, and uploading the video files.  
-* Pi recordings are H264 files, which are pretty large. There is sometimes difficulty uploading larger (e.g. > 40 mins) files to some type of cloud storage. Smaller files are recommended if possible. Alternately, you can remove videos from the pi using a flash drive. These files can be converted to other formats (e.g. mp4, avi). See information on how to do that here------------
-* The pi is capable of transferring videos and recording videos at the same time. 
-* Once videos are transferred, be sure to delete the copy of the video on the pi to clear room for more videos. Deleted files go to the trash can, but aren’t permanently removed from the device until the computer restarts or the trash is emptied manually. To empty the trash using terminal, type  
-`trash-empty`
+  
+  
+ Recording notes: 
+ * It is always a good idea to check the space left on your pi before starting a recording to make sure you have enough room for the video.  
+ * Videos can be transferred to cloud servers by opening Chromium (blue globe icon at the top of the desktop) internet browser, logging into the cloud storage website, and uploading the video files.  
+ * Pi recordings are H264 files, which are pretty large. There is sometimes difficulty uploading larger (e.g. > 40 mins) files to some type of cloud storage. Smaller files are recommended if possible. Alternately, you can remove videos from the pi using a flash drive. These files can be converted to other formats (e.g. mp4, avi). See information on how to do that here------------
+ * The pi is capable of transferring videos and recording videos at the same time. 
+ * Once videos are transferred, be sure to delete the copy of the video on the pi to clear room for more videos. Deleted files go to the trash can, but aren’t permanently removed from the device until the computer restarts or the trash is emptied manually. To empty the trash using terminal, type  
+ `trash-empty`
 
 # Changing recordings settings
-The default settings for this recording are:
+Below are a few basic options for making changes to the recordings. 
 ### File name  
 The video file name contains the identifying info you specified at the top of the script (`this_pi`) and the date and time the recording was taken.  
 You can edit the file name manually in line 28. Make sure it ends in ".h264".  
@@ -43,9 +41,9 @@ The default settings produces a black and white recording. You can switch to a c
  `#camera.color_effects=(128,128)` to turn off greyscale  
   
 ### Text bar annotation displayed in video  
-By default, the recording will contain a bar of text with the defined recording information (`this_pi`) and date and time the recording was started. I find this is a useful backup to keep track of recordings. You can remove this feature by deleting or commenting out line 49 and 50 in the script. 
- `#camera.annotate_text = this_pi + ' ' + d2'  
- `#camera.annotate_background = False'  
+By default, the recording will contain a bar of text with the defined recording information (`this_pi`) and date and time the recording was started. I find this is a useful backup to keep track of recordings. You can remove this feature by deleting or commenting out line 49 and 50 in the script.  
+ `#camera.annotate_text = this_pi + ' ' + d2'`    
+ `#camera.annotate_background = False'` 
 
 # Tips for adjusting camera view with headless pis
 Unfortunately, you are only able to see the camera preview of the recording when you have a display attached to the pi directly. Pi cameras do not come with a viewfinder, so it can be challenging to get the perfect camera view in the lab setting. I've come up with two solutions to address this problem, described below. Once you have the camera view you need, I highly recommend marking locations of the camera mount, cages, testing equipment, and anything else that might get moved between recordings so you don't have to retest the camera view for every recording. 
