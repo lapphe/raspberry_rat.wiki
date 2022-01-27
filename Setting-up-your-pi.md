@@ -93,7 +93,38 @@ Some of the scripts create a log file to document the progress of recordings, vi
 2. Add a folder and rename it "Logs"
  
 # Prepare your pi to be headless
-A major advantage of using pi's for behavior recordings is the ability to control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static so they may change after a reboot. This means you would no longer be able to gain remote access to the pi and would need to reconnect it to a display to learn the ip address. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you it's ip address upon start up.  
-1. Download the "ip.py" script from this git repo (found under "Code")to your pi. You can do this by downloading directing using the internet browser on the pi, or putting it on a flash drive and transferring it to the pi. 
-2.  
+A major advantage of using pi's for behavior recordings is the ability to control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static so they may change after a reboot. This means you would no longer be able to gain remote access to the pi and would need to reconnect it to a display to learn the ip address. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you it's ip address upon start up.   
+_This set up process required that you enable third party access to your email. I suggest setting up a dedicated email account for this purpose rather than using your personal or work email._
+1. Download the "ip.py" script from this git repo (found under "Code")to your pi. You can do this by downloading directing using the internet browser on the pi, or putting it on a flash drive and transferring it to the pi.  
+2. Place the "ip.py" file in the /home/ directory by dragging and dropping. It is essential that the file is here in order for it to work.  
+3. Double click the file. It should open the script in a programming editor.  
+4. There are a couple places you need to edit the script:  
+  
+line 15: Replace 'XX' with a unique identifier for this device. It shoudl remain enclosed in single quotation marks This becomes especially helpful when you have many pis you are controlling at once. This is included so you know which pi the ip address is for in the email.  
+e.g.  `this_pi = 'Pi_5' #enter the name/number of this pi computer here (helpful if you have multiple pis)` 
+  
+line 23-25: Similar to above, fill in your email address and password in the appropriate places. The email_user and email_send should be the same address.
+
+e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
+     `email_password = 'tHisIsmYpaSswoRd' #enter your email password here`
+     `email_send = 'hannahs_email@gmail.com' #enter your email address again here`
+
+5. Save the script. 
+6. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
+7. Let's do a test run! With the script open in the program editor, press the green play button at the top of the window. You should see an email arrive to your inbox within a few minutes. 
+8. The ip address can be found in the email attachment. The ip address is in the wlan0 section after the word "inet".  
+ ---------->IP image 
+Now that the script is up and running, we need to make a few changes on the pi to tell it to execute the script automatically on start up. 
+9. Save the script and close the program editor.  
+10. In terminal, type  
+`sudo nano /etc/rc.local`  
+and press Enter. This will open a window with some editable text. 
+11. Add the lines below exactly as written to the end of the file. See the image for comparison.   
+----------->`XXXXXXXXXXXXXXXXXXXX`  
+12. Save and exit the editor by XYZ
+13. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
+In terminal, type  
+`sudo reboot`  
+OR  Menu>Logout>Reboot
+Check that you receive the email. This could a take a few minutes after the pi is rebooted. 
  
