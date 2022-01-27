@@ -120,8 +120,16 @@ Now that the script is up and running, we need to make a few changes on the pi t
 `sudo nano /etc/rc.local`  
 and press Enter. This will open a window with some editable text. 
 11. Add the lines below exactly as written to the end of the file. See the image for comparison.   
------------>`XXXXXXXXXXXXXXXXXXXX`  
-12. Save and exit the editor by XYZ
+  
+`sleep 30`  
+`_IP=$(hostname -I) || true`   
+`if [ "$_IP" ]; then`  
+`  printf "My IP address is %s\n" "$_IP"`  
+`  python /home/pi/ip.py`  
+`fi`  
+`exit 0`
+
+12. Save and exit the editor: ctrl+x, y
 13. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
 In terminal, type  
 `sudo reboot`  
