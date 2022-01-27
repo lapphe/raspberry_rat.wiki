@@ -3,34 +3,35 @@ The instructions below will walk you through how to set up your pi to run the re
 # Install mp4 converter
 We will use MP4box to convert the h264 files to mp4 files.  
 To install MP4Box, open terminal and type  
-`sudo apt install -y gpac'  
+`sudo apt install -y gpac`  
 That's it!
-
+  
 # Set up cloud uploader  
 This script uses [rclone](https://rclone.org/) to enable files transfer between the pi and various cloud locations. It supports many popular cloud storage providers including Google drive, Dropbox, and Amazon Drive. Below are instructions for setting up a connection to a google drive account, but the set up for other cloud storage providers is very similar.
-1. Install rclone. In terminal, type  
+Install rclone. In terminal, type  
 `curl https://rclone.org/install.sh | sudo bash`   
 You should see a message telling you rclone has been successfully installed  
-2. Configure your cloud storage location
-In terminal, type   
+  
+Configure your cloud storage location
+1. In terminal, type   
 `rclone config`  
-This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.   
-Type `n` for new remote  
-Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.  
-A list of storage providers be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive.  
-It will ask for a client_id. Leave blank  
-It will ask for a client_secret. Leave blank  
-It will ask for the "scope". enter `1`  
-It will ask for the root folder id. Leave blank  
-It will ask for the service__account_file. Leave blank  
-Type `n` to skip editing the advanced config options.  
-Type `y` to use auto config.  
-rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
-If all goes well, you should see a page like the one below    
+2. This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.   
+3. Type `n` for new remote  
+4. Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.  
+5. A list of storage providers will be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive.  
+6. It will ask for a client_id. Leave blank  
+7. It will ask for a client_secret. Leave blank  
+8. It will ask for the "scope". enter `1`  
+9. It will ask for the root folder id. Leave blank  
+10. It will ask for the service__account_file. Leave blank  
+11. Type `n` to skip editing the advanced config options.  
+12. Type `y` to use auto config.  
+13. rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
+14. If all goes well, you should see a page like the one below    
 ------> SUCCESS  
-Back in the terminal, type `n` when asked to configure as a shared drive.  
-Type `y` to finish your rclone configuration.  
-Type `q` to quit the interactive rclone session.  
+15. Back in the terminal, type `n` when asked to configure as a shared drive.  
+16. Type `y` to finish your rclone configuration.  
+17. Type `q` to quit the interactive rclone session.  
   
 # Add your rclone info to script
 You will now need to make a few changes to the recording_convert_upload.py file to make it work with your new rclone configuration. 
@@ -39,12 +40,14 @@ You will now need to make a few changes to the recording_convert_upload.py file 
 e.g. `rclone_config = 'hannah_drive'`  
 _Optional:_ If you want to upload to a specific directory/folder in your cloud location, you can do that by using a colon and then entering the path to the location.  
 e.g. To upload video to the "Recordings" folder on my google drive:  `rclone_config = 'hannah_drive:Recordings/`
-
+  
 # Run the script!
 Edit the variables at the top of the script as described under the "Record videos" wiki page.  
-When you are ready to record, press the green play button on the top of the the window. AS it's running, the program will update you on which step it is on. If all goes well, the recording will automatically convert to an mp4, upload to the cloud, and deletes itself from the pi to make room for the next recording. If any of these steps is unsuccessful, you should see a message telling you what went wrong.  
-
-Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
+When you are ready to record, press the green play button on the top of the the window.  
+The program will update you on which step it is on as it is running.  
+If all goes well, the recording will automatically convert to an mp4, upload to the cloud, and deletes itself from the pi to make room for the next recording. If any of these steps is unsuccessful, you should see a message telling you what went wrong.  
+  
+Note: Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
 --------> token fail pic  
 This usually happens when the connection hasn't been used in awhile. You can solve this problem by reopening the interactive rclone config session and editing your existing setup. This will take you through the steps similar to those described above and will refresh the token to fix the problem. 
  
