@@ -40,4 +40,7 @@ e.g. `rclone_config = 'hannah_drive'`
 _Optional:_ If you want to upload to a specific directory/folder in your cloud location, you can do that by using a colon and then entering the path to the location.  
 e.g. To upload video to the "Recordings" folder on my google drive:  `rclone_config = 'hannah_drive:Recordings/`
 
+# Run the script!
+Edit the variables at the top of the script as described under the "Record videos" wiki page.  
+When you are ready to record, press the green play button on the top of the the window. AS it's running, the program will update you on which step it is on. 
  
