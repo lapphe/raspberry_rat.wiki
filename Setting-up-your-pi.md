@@ -122,7 +122,7 @@ Now that the script is up and running, we need to make a few changes on the pi t
 10. In terminal, type   
 `sudo nano /etc/rc.local`  
 and press Enter. This will open a window with some editable text. 
-11. Add the lines below exactly as written to the end of the file. See the image for comparison.   
+11. Edit the lines at the end of the file exactly as written below. See the image for comparison.   
   
   `sleep 30`  
   `_IP=$(hostname -I) || true`   
