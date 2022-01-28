@@ -42,18 +42,21 @@ _Optional:_ If you want to upload to a specific directory/folder in your cloud l
 e.g. To upload video to the "Recordings" folder on my google drive:  `rclone_config = 'hannah_drive:Recordings/`
   
 # Run the script!
-Edit the variables at the top of the script as described under the "Record videos" wiki page.  
-When you are ready to record, press the green play button on the top of the the window.  
+1. Edit the variables at the top of the script as described under the "Record videos" wiki page.  
+2. When you are ready to record, press the green play button on the top of the the window.  
 The program will update you on which step it is on as it is running.  
-If all goes well, the recording will automatically convert to an mp4, upload to the cloud, and deletes itself from the pi to make room for the next recording. If any of these steps is unsuccessful, you should see a message telling you what went wrong.  
+3. If all goes well, the recording will automatically convert to an mp4, upload to the cloud, and deletes itself from the pi to make room for the next recording. If any of these steps is unsuccessful, you should see a message telling you what went wrong.  
   
-Note: Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
+_Troubleshooting_  
+Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
 --------> token fail pic  
 This usually happens when the connection hasn't been used in awhile. You can solve this problem by reopening the interactive rclone config session and editing your existing setup. This will take you through the steps similar to those described above and will refresh the token to fix the problem. 
    
-##### Important note about h264 to mp4 video conversion  
-      H264 video recording do not contain timestamps for each video frame the same way other video file formats do. Even when you specify a recording framerate, the actual framerate may be slightly different. The type of video conversion used in these script assumes a framerate of 25 frames per second. Since the h264 recording might be slight off from that, (.g. 24.8 frames per second) the video length of the converted mp4 file
- might be
+  
+**_Important note about h264 to mp4 video conversion_**  
+  H264 video recordings do not have recorded timestamps for each video frame the same way other video file formats do. Even when you specify a recording framerate, the actual framerate may be slightly different. The type of video conversion used in these script assumes a framerate of 25 frames per second. Since the h264 recording frame rate might be slight off from that, (e.g. 24.8 frames per second) the video length of the converted mp4 file might be slightly longer or shorter than the h264 file. This difference will get larger as the recording gets longer. To complicate things further, the difference is also dependent on the recording resolution. More discussion of this issue [here](https://forums.raspberrypi.com/viewtopic.php?t=98541) and [here.](https://raspberrypi.stackexchange.com/questions/27002/raspivid-h264-video-doesnt-have-any-duration-data-when-playing-footage)
+You can attempt to adjust for this by changing the exact frames per second during the mp4 conversion (e.g. fps = 24.8), but the exact fps may change from pi to pi and video to video, so the reality is that there is no easy way to deal with this issue using the pi legacy camera stack. The new libcamera stack is better situated to deal with this issue and I will be adding instructions and scripts for that soon! In the meantime, if the difference in video recording length matters greatly for your project, I recommend keep your recordings in h264 file format.   
+  
 # Cloud upload only
 The cloud_upload.py file allows you to upload all the videos currently in your pi's "Videos" folder to your cloud location.  
 To use this script, simply enter your rclone config name in line 7 the same way described above.  
