@@ -13,4 +13,5 @@ This wiki provides instructions on how to setup raspberry pi's from scratch to r
   
 6. [Schedule video recordings](https://github.com/lapphe/raspberry_rat/wiki/Scheduling-video-recordings): Instructions on how to schedule video recordings, cloud, upload, and trash emptying so your pi can collect video data with minimal supervision.   
   
-_Note: These scripts use the legacy Raspicam stack, but I will add new scripts using the new libcamera open-source stack soon!_
+_Note: These scripts use the legacy Raspicam stack, but I will add new scripts using the new libcamera open-source stack soon!_  
+               ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/pi_rat.png)
