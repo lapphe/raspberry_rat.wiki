@@ -35,7 +35,7 @@ e.g. to clear the trash and then run the "record_convert_upload.py" script:
   
 _Note: All of your recording settings will need to be saved ahead of time. You can edit the recording scripts and save as needed. Because the filenames are set to include that date and time of the start of the recording, they will be unique for each recording._   
 
-# Schedule an email containing the status of the recordings  
+# Email the recording log file to you after recording  
 When run these scripts while connected to the pi, you get printed statements informing you on the progress of the program as it run. You will also see a message any time there is an error and the program was interrupted. Scheduled recordings take place without your supervision, so you will not know if there any problems executing the tasks you gave it until you check later. This section covers instructions on how to get an email notifying you of the status of the recording tasks once they are complete. Hopefully, this is just to provide peace of mind because everything went well, but it also gives you an opportunity to respond more quickly to problems when you are managing many pis at once.  
   
 You may have noticed that the recording scripts are designed to create a log file where the status of specific steps (e.g. video recording, video conversion, video upload) are recorded, similar to the print statements you see when running the recording scripts as outlined on the other wiki pages. Running the "send_log.py" file will email you a copy of this log sheet as an attachment.  
