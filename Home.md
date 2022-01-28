@@ -1,7 +1,7 @@
 Welcome to the raspberry_rat wiki!  
 This wiki provides instructions on how to setup raspberry pi's from scratch to record high quality videos for behavioral analysis. Pis are much less expensive than traditional camcorders, are capable of producing HD-quality videos, and have an infrared camera option ideal for behavior research with animals most active in low-light conditions. Because pis are mini-computers, they also have a lot of other capabilities beyond basic video recording useful for research. Computer and coding knowledge can sometimes be a barrier to using pis. This wiki is intended as a guide to allow those who have no coding or raspberry pi experience quickly get started using pis for video recording. There is a lot of pi support online and I've done my best to include links to external resources wherever I can.  Please feel free to reach out with any questions or feedback! 
   
-1. [Materials](https://github.com/lapphe/raspberry_rat/wiki/Materials-list): Everything you need to get start.  
+1. [Materials](https://github.com/lapphe/raspberry_rat/wiki/Materials-list): A list of everything you need to get started.  
   
 2. [Set up your pi](https://github.com/lapphe/raspberry_rat/wiki/Set-up-your-pi): Complete instructions for setting up your pi including installing the operating system, installations required to run the supplied scripts, and preparing your pi to be headless (not connect to a display). 
   
