@@ -5,7 +5,10 @@ Insert your SD card into your PC.
 ### Windows  
 - Open "My Computer" and find the SD card drive. 
 - Right click the SD card drive and select "Format"
-- Select "FAT" under "File System"
+- Select "FAT" under "File System"  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD1.png)  
+- A warning message will pop up tell you that formatting the card will erase all data. Click "OK".  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD2.png)
 
 ### Mac os -coming soon
 
@@ -14,16 +17,20 @@ Windows does not allow you to format SD cards greater than 32GB using FAT32 part
 
 # Add raspberry pi operating system to the SD card
 1. Download the Raspberry Pi imager [here.](https://www.raspberrypi.com/software/)  
-2. Follow installation instructions.  
-3. Choose the Raspberry pi OS (32-bit) operating system (Debian bullseye with the Raspberry Pi Desktop). This is the recommended option.  
-4. Click "Storage" and choose your SD card. Be sure it is the correct location!
+2. Follow installation instructions to install the pi imager on your PC.  
+3. Open the Raspberry Pi imager. Choose the Raspberry pi OS (32-bit) operating system (Debian bullseye with the Raspberry Pi Desktop). This is the recommended option.  
+4. Click "Storage" and choose your SD card. Be sure it is the correct location!  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage1.png)
 5. Click "Write".  
-6. A warning will pop up explaining that all data on the SD card will be replaced. Click "Yes" to continue. 
-
+6. A warning will pop up explaining that all data on the SD card will be replaced. Click "Yes" to continue.   
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage2.png)  
+  
 # Assemble your pi
 _Before_ connecting the power cord and booting the pi:
-1. Add any heatsinks that came with it to the appropriate location on the pi. 
-2. Connect the ribbon cable to the pi as shown below. Make sure the metal side on the end is facing away from the ethernet port.
+1. Add any heatsinks that came with it to the appropriate location on the pi.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/pi_assemble.png)  
+2. Connect the ribbon cable to the pi as shown below. Make sure the metal side on the end is facing away from the ethernet port.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/camera_connect.png)  
 3. Place the pi and camera in it's case. 
 4. Insert the SD card into the SD card slot located on the back of the pi.  
 5. Connect the mouse and keyboard to the USB ports. Connect the display to the pi using an HDMI cable.  
@@ -52,6 +59,7 @@ Networks requiring authentication using WPA2 enterprise can be more complicated 
   To find out your device's MAC address, open terminal and type  
   `ifconfig`  
 The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
+----------------> GET MAC image  
   _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
 Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered.  
 To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
@@ -68,9 +76,11 @@ The default camera stack has recently changed for raspberry pis to the open-sour
 
 ## Enable VNC for remote access to the pis. 
 1. Click the raspberry in the top left corner of the screen to get to a dropdown menu of applications. 
-2. Highlight Preferences, then Raspberry Pi Configuration.
+2. Highlight Preferences, then Raspberry Pi Configuration.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/pi_config.png)  
 3. Go to the "Interfaces" tab. 
-4. Switch "VNC" to "enable".
+4. Switch "VNC" to "enable".  
+----------> enable VNC image
 
 ## Reboot
 Select "Logoff" from raspberry pi menu, then select "Reboot".
@@ -87,32 +97,50 @@ In terminal, type
 Recordings often take up large amounts of space on the pi, so it is often handy to have a short cut for emptying the trash can to clear space quickly. 
 In terminal, type  
 `sudo apt install trash-cli`  
-After installation, you can empty the trash quickly in terminal using   
+That's it! After installation, you can empty the trash quickly in terminal using   
 `trash-empty`  
 
 ## Create a "Logs" folder
 Some of the scripts create a log file to document the progress of recordings, video conversion, or video uploads to the cloud. To be able to create those files, we need to create a "Logs" folder in the "Documents" directory. 
 1. Open the File explorer by clicking the Folder icon on the top on the desktop. 
-2. Add a folder and rename it "Logs"
+2. Add a folder and rename it "Logs"  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/log_folder.png)  
+
+# Download the files from this github repository to your pi.
+1. On your pi, use the Chromium web browser to navigate to the raspberry_rat home page: https://github.com/lapphe/raspberry_rat/  
+2. Find the green "Code" button at the top of the page. Select "Download Zip" from the dropdown menu.  
+The zip file will appear in your Downloads folder.   
+3. Double click the zip folder to see the contents.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/github_zip.png)  
+4. Move all files ending in ".py" to "/home/pi/" home folder, except the "screen_check.py" file which should be moved to the desktop.  
+   -cloud_upload.py  
+   -delete_logs.py  
+   -ip.py  
+   -record_convert_upload.py  
+   -screen_check.py  
+   -send_log.py  
+   -video_recording.py  
+  
+Alternatively, save the files to a flash drive and transfer to your pi. 
  
 # Prepare your pi to be headless
 A major advantage of using pi's for behavior recordings is the ability to control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static so they may change after a reboot. This means you would no longer be able to gain remote access to the pi and would need to reconnect it to a display to learn the ip address. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you it's ip address upon start up.   
 _This set up process required that you enable third party access to your email. I suggest setting up a dedicated email account for this purpose rather than using your personal or work email._
-1. Download the "ip.py" script from this git repo (found under "Code")to your pi. You can do this by downloading directing using the internet browser on the pi, or putting it on a flash drive and transferring it to the pi.  
-2. Place the "ip.py" file in the /home/ directory by dragging and dropping. It is essential that the file is here in order for it to work.  
-3. Double click the file. It should open the script in a programming editor.  
+1. 
+3. Double click the "ip.py" file to open the script in a programming editor.  
 4. There are a couple places you need to edit the script:  
   
-line 15: Replace 'XX' with a unique identifier for this device. It shoudl remain enclosed in single quotation marks This becomes especially helpful when you have many pis you are controlling at once. This is included so you know which pi the ip address is for in the email.  
+**line 15:** Replace 'XX' with a unique identifier for this device. It shoudl remain enclosed in single quotation marks This becomes especially helpful when you have many pis you are controlling at once. This is included so you know which pi the ip address is for in the email.  
 e.g.  `this_pi = 'Pi_5' #enter the name/number of this pi computer here (helpful if you have multiple pis)` 
   
-line 23-25: Similar to above, fill in your email address and password in the appropriate places. The email_user and email_send should be the same address.
+**line 23-25:** Similar to above, fill in your email address and password in the appropriate places. The email_user and email_send should be the same address.
 
 e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`  
      `email_password = 'tHisIsmYpaSswoRd' #enter your email password here`  
      `email_send = 'hannahs_email@gmail.com' #enter your email address again here`  
 
 5. Save the script. 
+   _Note: your script must be in in "/home/pi" in order to work!_  
 6. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
 7. Let's do a test run! With the script open in the program editor, press the green play button at the top of the window. You should see an email arrive to your inbox within a few minutes. 
 8. The ip address can be found in the email attachment. The ip address is in the wlan0 section after the word "inet".  
@@ -131,31 +159,15 @@ and press Enter. This will open a window with some editable text.
   `  python /home/pi/ip.py`  
   `fi`  
   `exit 0`
+  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/ip_setup.png)  
 
 12. Save and exit the editor: ctrl + x, y
 13. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
 In terminal, type  
 `sudo reboot`  
 OR  Menu>Logout>Reboot
-Check that you receive the email. This could a take a few minutes after the pi is rebooted. 
-
-# Download the files from this github repository to your pi.
-1. On your pi, use the Chromium web browser to navigate to the raspberry_rat home page: https://github.com/lapphe/raspberry_rat/  
-2. Find the green "Code" button at the top of the page. Select "Download Zip" from the dropdown menu.  
-The zip file will apear in your Downloads folder.   
-3. Double click the zip folder to see the contents.  
-4. Move all files ending in ".py" to "/home/pi/" home folder, except the "screen_check.py" file which should be moved to the desktop.  
-   -cloud_upload.py  
-   -delete_logs.py  
-   -ip.py  
-   -record_convert_upload.py  
-   -screen_check.py  
-   -send_log.py  
-   -video_recording.py  
-  
-Alternatively, save the files to a flash drive and transfer to your pi. 
-
-
+Check that you receive the email. This can a take a few minutes after the pi is rebooted. 
 
 ***
 
