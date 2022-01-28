@@ -139,5 +139,18 @@ In terminal, type
 OR  Menu>Logout>Reboot
 Check that you receive the email. This could a take a few minutes after the pi is rebooted. 
 
+# Download the files from this github repository to your pi.
+1. On your pi, use the Chromium web browser to navigate to the raspberry_rat home page: https://github.com/lapphe/raspberry_rat/  
+2. Find the green "Code" button at the top of the page. Select "Download Zip" from the dropdown menu.  
+The zip file will apear in your Downloads folder.   
+3. Double click the zip folder to see the contents.  
+4. Move all files ending in ".py" to "/home/pi/" home folder, except the "screen_check.py" file which should be moved to the desktop.  
+  
+Alternatively, save the files to a flash drive and transfer to your pi. 
+
+
+
+***
+
 _Pro tip: If you are putting together an army of pis for recording, you can do the above steps once for the first pi, then copy the now-customized image of the operating system from the first pi onto to your pc. Then, use your custom image to flash on to the SD cards for the other pis using a third party utility such as rufus. This can save you a lot of set up time if you have a lot of pis!_ 
  
