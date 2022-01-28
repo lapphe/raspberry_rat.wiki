@@ -145,6 +145,13 @@ Check that you receive the email. This could a take a few minutes after the pi i
 The zip file will apear in your Downloads folder.   
 3. Double click the zip folder to see the contents.  
 4. Move all files ending in ".py" to "/home/pi/" home folder, except the "screen_check.py" file which should be moved to the desktop.  
+   -cloud_upload.py  
+   -delete_logs.py  
+   -ip.py  
+   -record_convert_upload.py  
+   -screen_check.py  
+   -send_log.py  
+   -video_recording.py  
   
 Alternatively, save the files to a flash drive and transfer to your pi. 
 
