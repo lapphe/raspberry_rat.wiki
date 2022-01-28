@@ -15,7 +15,8 @@ You should see a message telling you rclone has been successfully installed
 Configure your cloud storage location
 1. In terminal, type   
    `rclone config`  
-2. This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.   
+2. This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.  
+   ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_setup.png)    
 3. Type `n` for new remote  
 4. Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.  
 5. A list of storage providers will be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive.  
@@ -27,8 +28,9 @@ Configure your cloud storage location
 11. Type `n` to skip editing the advanced config options.  
 12. Type `y` to use auto config.  
 13. rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
+   ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_account.png)  
 14. If all goes well, you should see a page like the one below    
-    ------> SUCCESS  
+   ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_success.png)  
 15. Back in the terminal, type `n` when asked to configure as a shared drive.  
 16. Type `y` to finish your rclone configuration.  
 17. Type `q` to quit the interactive rclone session.  
@@ -49,7 +51,7 @@ The program will update you on which step it is on as it is running.
   
 _Troubleshooting_  
 Occasionally, you may see an error message indicating that it was unable to "fetch the token" or "token expired".  
---------> token fail pic  
+   ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_token_error.png)  
 This usually happens when the connection hasn't been used in awhile. You can solve this problem by reopening the interactive rclone config session and editing your existing setup. This will take you through the steps similar to those described above and will refresh the token to fix the problem. 
    
   
