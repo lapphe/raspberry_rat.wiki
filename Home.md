@@ -3,7 +3,7 @@ This wiki provides instructions on how to setup raspberry pi's from scratch to r
   
 1. [Materials](https://github.com/lapphe/raspberry_rat/wiki/Materials-list): A list of everything you need to get started.  
   
-2. [Set up your pi](https://github.com/lapphe/raspberry_rat/wiki/Set-up-your-pi): Complete instructions for setting up your pi including installing the operating system, installations required to run the supplied scripts, and preparing your pi to be headless (not connect to a display). 
+2. [Set up your pi](https://github.com/lapphe/raspberry_rat/wiki/Set-up-your-pi): Complete instructions for setting up your pi including installing the operating system, installations required to run the supplied scripts, and preparing your pi to be headless (not connected to a display). 
   
 3. [Connect to your pi remotely](https://github.com/lapphe/raspberry_rat/wiki/Connect-to-your-pi-remotely): Instructions for how to connect to your pi desktop remotely using VNC viewer. 
 
