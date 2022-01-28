@@ -47,7 +47,7 @@ _Before_ connecting the power cord and booting the pi:
 3. Click "Next" and follow prompts to change the password.  
    _Note: the default username is "pi" and the default password is "raspberry"_  
   
-4. Follow prompt to connect to a wifi network. 
+4. Follow prompt to connect to a wifi network.  
   _Note: If you are attempting to connect to a wifi network that requires you to login/authenticate before accessing the network, you may have trouble connecting your pi. Please see the note in the next section for help connecting._   
 
 5. If internet connection was successful, follow prompt to update and check the operating system and applications.  
@@ -59,10 +59,10 @@ Networks requiring authentication using WPA2 enterprise can be more complicated 
   To find out your device's MAC address, open terminal and type  
   `ifconfig`  
 The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
-----------------> GET MAC image  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/get_mac.png)   
   _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
-Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered.  
-To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
+Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered. To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/network.png)
 
 ## Enable camera
 The default camera stack has recently changed for raspberry pis to the open-source libcamera stack. However, these scripts were written before the switch, so we need to enable the legacy camera option in order for recording scripts to work.  
@@ -80,7 +80,7 @@ The default camera stack has recently changed for raspberry pis to the open-sour
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/pi_config.png)  
 3. Go to the "Interfaces" tab. 
 4. Switch "VNC" to "enable".  
-----------> enable VNC image
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/enable_vnc.png)  
 
 ## Reboot
 Select "Logoff" from raspberry pi menu, then select "Reboot".
@@ -109,6 +109,7 @@ Some of the scripts create a log file to document the progress of recordings, vi
 # Download the files from this github repository to your pi.
 1. On your pi, use the Chromium web browser to navigate to the raspberry_rat home page: https://github.com/lapphe/raspberry_rat/  
 2. Find the green "Code" button at the top of the page. Select "Download Zip" from the dropdown menu.  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/github_download.png)  
 The zip file will appear in your Downloads folder.   
 3. Double click the zip folder to see the contents.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/github_zip.png)  
@@ -124,11 +125,10 @@ The zip file will appear in your Downloads folder.
 Alternatively, save the files to a flash drive and transfer to your pi. 
  
 # Prepare your pi to be headless
-A major advantage of using pi's for behavior recordings is the ability to control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static so they may change after a reboot. This means you would no longer be able to gain remote access to the pi and would need to reconnect it to a display to learn the ip address. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you it's ip address upon start up.   
-_This set up process required that you enable third party access to your email. I suggest setting up a dedicated email account for this purpose rather than using your personal or work email._
-1. 
-3. Double click the "ip.py" file to open the script in a programming editor.  
-4. There are a couple places you need to edit the script:  
+A major advantage of using pi's for behavior recordings is the ability to easily control many pis remotely. In order to gain remote access with VNC, you need to know the ip address the pi is using. Unfortunately, ip addresses aren't always static and may change after a reboot. If that happens while the pi is headless (not connected to a display), you will not be able to gain remote access to the pi. To address this issue, this section will walk you through instructions for setting up your pi to automatically email you the ip address when it boots.    
+_This set up process requires that you enable third party access to your email. I suggest setting up a dedicated email account for this purpose rather than using your personal or work email._  
+1. Double click the "ip.py" file to open the script in a programming editor.  
+2. There are a couple places you need to edit the script:  
   
 **line 15:** Replace 'XX' with a unique identifier for this device. It shoudl remain enclosed in single quotation marks This becomes especially helpful when you have many pis you are controlling at once. This is included so you know which pi the ip address is for in the email.  
 e.g.  `this_pi = 'Pi_5' #enter the name/number of this pi computer here (helpful if you have multiple pis)` 
@@ -139,18 +139,24 @@ e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
      `email_password = 'tHisIsmYpaSswoRd' #enter your email password here`  
      `email_send = 'hannahs_email@gmail.com' #enter your email address again here`  
 
-5. Save the script. 
+3. Save the script. 
    _Note: your script must be in in "/home/pi" in order to work!_  
-6. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
-7. Let's do a test run! With the script open in the program editor, press the green play button at the top of the window. You should see an email arrive to your inbox within a few minutes. 
-8. The ip address can be found in the email attachment. The ip address is in the wlan0 section after the word "inet".  
- ---------->IP image 
+  
+4. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
+  
+5. Let's do a test run! With the script open in the program editor, press the green play button at the top of the window. You should see an email arrive to your inbox within a few minutes. 
+  
+6. The ip address can be found in the email attachment. The ip address is in the wlan0 section after the word "inet".  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/ip_email.png)  
 Now that the script is up and running, we need to make a few changes on the pi to tell it to execute the script automatically on start up. 
-9. Save the script and close the program editor.  
-10. In terminal, type   
+  
+7. Save the script and close the program editor.  
+  
+8. In terminal, type   
 `sudo nano /etc/rc.local`  
 and press Enter. This will open a window with some editable text. 
-11. Edit the lines at the end of the file exactly as written below. See the image for comparison.   
+  
+9. Edit the lines at the end of the file exactly as written below. See the image for comparison.   
   
   `sleep 30`  
   `_IP=$(hostname -I) || true`   
@@ -162,11 +168,12 @@ and press Enter. This will open a window with some editable text.
   
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/ip_setup.png)  
 
-12. Save and exit the editor: ctrl + x, y
-13. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
+10. Save and exit the editor: ctrl + x, y
+  
+11. Test the change by rebooting the pi while it is still attached to the display (in case it doesn't work). 
 In terminal, type  
 `sudo reboot`  
-OR  Menu>Logout>Reboot
+OR  Menu>Logout>Reboot  
 Check that you receive the email. This can a take a few minutes after the pi is rebooted. 
 
 ***
