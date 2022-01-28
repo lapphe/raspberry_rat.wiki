@@ -65,7 +65,7 @@ _It may be better to empty the trash and delete log files right before a recordi
 `55 9 * * *  python /home/pi/delete_logs.py; trash-empty`   
 `0 10 * * * python /home/pi/record_convert_upload.py; python /home/pi/send_log.py`    
 
-*Things that may come up with scheduled tasks:*   
+**Things that may come up with scheduled tasks: **  
 1. You can schedule multiple recordings throughout the day, just make sure they will not overlap. There is only one camera, so only one video can be recorded at once.   
 2. Some cloud providers have limits on the number of different devices that can access one account at the same time. For example, my dropbox account will only allow logins from four devices at once, so I can only have up to four pi uploading videos simultaneously or it will start kicking some pis out. If you have more pis than the limit, you can avoid this problem by staggering  the video uploads after the recording. For example, record video from all pis at 12pm, but stagger the scheduling of videos uploads in 1 hour increments so the pis overlap (upload time will depend on video file size and network strength).   
 3. If you are doing a lot of video recording and sending the files to the cloud, you may run into data caps imposed by your institution. It's a good idea to talk with the IT department at your institution ahead of big projects to make sure you don't run into this issue in the middle of recording. 
