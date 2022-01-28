@@ -1,7 +1,7 @@
 The ability to schedule recordings can be really useful when you are trying to record from many pis at once. This page will walk you through instructions for scheduling video recordings, cloud uploads, trash emptying, and sending an email with a log for all of these jobs so you know whether they ran as planned.
 
 # How to schedule a task
-We will use [crontab](https://www.adminschoice.com/crontab-quick-reference) to schedule these tasks. Luckily, The pis already have crontab, so we do not have to install anything additional.  
+We will use [crontab](https://www.adminschoice.com/crontab-quick-reference) to schedule these tasks. Luckily pis already have crontab, so we do not have to install anything additional.  
   
 In terminal, type `crontab -e` to open the crontab editor.  
 The first time you do this, it will ask you which text editor you would like to use. I recommend using nano.  
@@ -64,6 +64,9 @@ _It may be better to empty the trash and delete log files right before a recordi
 *You can also schedule multiple jobs. E.g. if you need to start your recording at exactly 10am, you can schedule trash emptying and log file deleting at 9:55am.*  
 `55 9 * * *  python /home/pi/delete_logs.py; trash-empty`   
 `0 10 * * * python /home/pi/record_convert_upload.py; python /home/pi/send_log.py`    
+
+-----> pic of crontab
+
 
 **Things that may come up with scheduled tasks: **  
 1. You can schedule multiple recordings throughout the day, just make sure they will not overlap. There is only one camera, so only one video can be recorded at once.   
