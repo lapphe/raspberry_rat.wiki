@@ -7,24 +7,24 @@ To install MP4Box, open terminal and type
 That's it!
   
 # Set up cloud uploader  
-This script uses [rclone](https://rclone.org/) to enable files transfer between the pi and various cloud locations. It supports many popular cloud storage providers including Google drive, Dropbox, and Amazon Drive. Below are instructions for setting up a connection to a google drive account, but the set up for other cloud storage providers is very similar.
-Install rclone. In terminal, type  
+This script uses [rclone](https://rclone.org/) to enable file transfer between the pi and various cloud locations. It supports many popular cloud storage providers including Google drive, Dropbox, and Amazon Drive. Below are instructions for setting up a connection to a google drive account, but the set up for other cloud storage providers is very similar.  
+First, install rclone. In terminal, type  
 `curl https://rclone.org/install.sh | sudo bash`   
 You should see a message telling you rclone has been successfully installed  
   
 Configure your cloud storage location
 1. In terminal, type   
    `rclone config`  
-2. This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are form rclone v1.57.0 and may change slightly with different versions of rclone.  
+2. This will open an interactive rclone session with prompts to guide you through the set up process. The instructions below are from rclone v1.57.0 and may change slightly with different versions of rclone.  
    ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_setup.png)    
 3. Type `n` for new remote  
 4. Enter a name for this cloud storage location. In this example, I will use `hannah_drive`. Press Enter.  
 5. A list of storage providers will be shown. Choose the number corresponding to your provider on the list, or type "drive" to use google drive.  
-6. It will ask for a client_id. Leave blank  
-7. It will ask for a client_secret. Leave blank  
-8. It will ask for the "scope". enter `1`  
-9. It will ask for the root folder id. Leave blank  
-10. It will ask for the service__account_file. Leave blank  
+6. It will ask for a client_id. Leave blank.  
+7. It will ask for a client_secret. Leave blank.  
+8. It will ask for the "scope". enter `1`.  
+9. It will ask for the root folder id. Leave blank.  
+10. It will ask for the service__account_file. Leave blank.  
 11. Type `n` to skip editing the advanced config options.  
 12. Type `y` to use auto config.  
 13. rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
@@ -36,7 +36,7 @@ Configure your cloud storage location
 17. Type `q` to quit the interactive rclone session.  
   
 # Add your rclone info to script
-You will now need to make a few changes to the recording_convert_upload.py file to make it work with your new rclone configuration. 
+You will now need to make a few changes to the "recording_convert_upload.py" file to make it work with your new rclone configuration. 
 1.  Double click the recording_convert_upload.py file to open it in a program editor.  
 2.  Edit line 13 to set rclone config to the name of the rclone cloud configuration you just made  
 e.g. `rclone_config = 'hannah_drive'`  
@@ -56,7 +56,7 @@ This usually happens when the connection hasn't been used in awhile. You can sol
    
   
 **_Important note about h264 to mp4 video conversion_**  
-  H264 video recordings do not have recorded timestamps for each frame the same way other video file formats do. Even when you specify a recording framerate, the actual framerate may be slightly different, so the video length of the converted mp4 file might be slightly different from the h264 file. E.g. 1:00:00 h264 file is 1:00:01 after conversion. This difference will get larger as the recording gets longer. To complicate things further, the difference is also dependent on the recording resolution. More discussion of this issue [here](https://forums.raspberrypi.com/viewtopic.php?t=98541) and [here.](https://raspberrypi.stackexchange.com/questions/27002/raspivid-h264-video-doesnt-have-any-duration-data-when-playing-footage)
+  H264 video recordings do not have recorded timestamps for each frame the same way other video file formats do. Even when you specify a recording frame rate, the actual frame rate may be _slightly_ different, so the video length of the converted mp4 file might be _slightly_ different from the h264 file. E.g. 1:00:00 h264 file might be 1:00:01 after conversion. This difference will get larger as the recording gets longer. To complicate things further, the difference in length is also dependent on the recording resolution. More discussion of this issue [here](https://forums.raspberrypi.com/viewtopic.php?t=98541) and [here.](https://raspberrypi.stackexchange.com/questions/27002/raspivid-h264-video-doesnt-have-any-duration-data-when-playing-footage)
 You can attempt to adjust for this by changing the exact frames per second during the mp4 conversion (e.g. fps = 24.8), but the reality is that there is no easy way to deal with this issue using the pi legacy camera stack. The new libcamera stack is better situated to deal with this issue and I will be adding instructions and scripts for that soon! In the meantime, if the very small difference in video recording length matters greatly for your project, I recommend keeping your recordings in h264 file format.   
   
 # Cloud upload only
