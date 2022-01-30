@@ -10,9 +10,9 @@ Please feel free to reach out with any questions or feedback!
 
 4. [Simple video recording:](https://github.com/lapphe/raspberry_rat/wiki/Simple-video-recording) How to run a simple script to record video with your pi.  
   
-5. [Record, convert to mp4, and upload to the cloud:](https://github.com/lapphe/raspberry_rat/wiki/Record,-convert-to-mp4,-and-upload-to-cloud) Instructions for how to record video, convert your video file to mp4, and upload to a cloud storage location you specify all in one script.  
+5. [Record, convert to mp4, and upload to the cloud:](https://github.com/lapphe/raspberry_rat/wiki/Record,-convert-to-mp4,-and-upload-to-cloud) Instructions for how to record video, convert your video file to mp4 format, and upload to a cloud storage location you specify all in one script.  
   
-6. [Schedule video recordings:](https://github.com/lapphe/raspberry_rat/wiki/Scheduling-video-recordings) Instructions on how to schedule video recordings, cloud, upload, and trash emptying so your pi can collect video data with minimal supervision.   
+6. [Schedule video recordings:](https://github.com/lapphe/raspberry_rat/wiki/Scheduling-video-recordings) Instructions for scheduling video recordings, cloud upload, trash emptying, and emailing a log file so your pi can collect video data with minimal supervision.   
   
 _Note: These scripts use the legacy Raspicam stack, but I will add new scripts and instructions using the new libcamera open-source stack soon!_  
   
