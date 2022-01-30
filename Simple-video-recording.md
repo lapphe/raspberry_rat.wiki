@@ -1,6 +1,6 @@
 This page provides instructions for doing a simple video recording on your pi. 
 
-You will need the video_recording.py file on your pi. You can download it directly, or transfer it to your pi using a flash drive. I recommend placing the file on your desktop for each access. 
+You will need the "video_recording.py" file on your pi. 
 
 # How to record  
 1. Double click the “video_recording.py” file on the desktop. This will open the recording script in a program editor.  
@@ -22,8 +22,8 @@ E.g.  to record subject 20 for 1 minute:
   
  Recording notes: 
  * It is always a good idea to check the space left on your pi before starting a recording to make sure you have enough room for the video.  
- * Videos can be transferred to cloud servers by opening Chromium (blue globe icon at the top of the desktop) internet browser, logging into the cloud storage website, and uploading the video files.  
- * Pi recordings are H264 files, which are pretty large. There is sometimes difficulty uploading larger (e.g. > 40 mins) files to some type of cloud storage. Smaller files are recommended if possible. Alternately, you can remove videos from the pi using a flash drive. These files can be converted to other formats (e.g. mp4, avi). See information on how to do that [here.](https://github.com/lapphe/raspberry_rat/wiki/Record,-convert-to-mp4,-and-upload-to-cloud)  
+ * Videos can be transferred to cloud manually by opening Chromium (blue globe icon at the top of the desktop) internet browser, logging into the cloud storage website, and uploading the video files.  
+ * Pi recordings are H264 files, which are pretty large. There is sometimes difficulty uploading larger (e.g. > 40 mins) files to some types of cloud storage. Smaller files are recommended if possible. Alternately, you can remove videos from the pi using a flash drive. H264 files can also be converted to other formats (e.g. mp4, avi). See information on how to do that [here.](https://github.com/lapphe/raspberry_rat/wiki/Record,-convert-to-mp4,-and-upload-to-cloud)  
  * The pi is capable of transferring videos and recording videos at the same time. 
  * Once videos are transferred, be sure to delete the copy of the video on the pi to clear room for more videos. Deleted files go to the trash can, but aren’t permanently removed from the device until the computer restarts or the trash is emptied manually. To empty the trash using terminal, type  
  `trash-empty`
@@ -47,15 +47,15 @@ By default, the recording will contain a bar of text with the defined recording 
  `#camera.annotate_background = False'` 
 
 # Tips for adjusting camera view with headless pis
-Unfortunately, you are only able to see the camera preview of the recording when you have a display attached to the pi directly. Pi cameras do not come with a viewfinder, so it can be challenging to get the perfect camera view in the lab setting. I've come up with two solutions to address this problem, described below. Once you have the camera view you need, I highly recommend marking locations of the camera mount, cages, testing equipment, and anything else that might get moved between recordings so you don't have to retest the camera view for every recording. 
+Unfortunately, you are only able to see the camera preview of the recording when you have a display attached to the pi directly. Pi cameras do not come with a viewfinder, so it can be challenging to get the perfect camera view when your pi is headless. I've come up with two solutions to address this problem, described below. Once you have the camera view you need, I highly recommend marking locations of the camera mount, cages, testing equipment, and anything else that might get moved between recordings so you don't have to retest the camera view for every recording. 
 
 ## Option 1: Short recordings
-The first option is to run a short recording (e.g. 2 seconds long) while remotely connected to the pi. When the recording is finished, check the camera view using the by playing back the recording you created. While the camera preview isn't visible with remote access, you are still able to see completed video recordings. Make adjustments to the camera position as needed and record again to check the change. Repeat this process until you have the view you need.  
+The first option is to run a short recording (e.g. 2 seconds long) while remotely connected to the pi. When the recording is finished, check the camera view using the by playing back the recording you created in the VLC media player on the pi. While the camera preview isn't visible with remote access, you are still able to see completed video recordings. Make adjustments to the camera position as needed and record again to check the change. Repeat this process until you have the view you need.  
 
 ## Option 2: Use a portable touchscreen display
-This method is quicker than option 1, although it requires a portable touchscreen display that can be connected to the pi through HDMI. It also requires using the screen_check.py file, so make sure you have that on your pi desktop. 
+This method is quicker than option 1, but requires a portable touchscreen display that can be connected to the pi. It also requires using the screen_check.py file, so make sure you have that on your pi desktop. 
 
-1. Place pi in the camera mount and position for recording. Do not plug in the power cord yet!  
+1. Place  the pi in position for recording. Do not plug in the power cord yet!  
   
 2. Connect the transportable touchscreen monitor to pi by connecting HDMI and USB cords to the pi. Plus in the touchscreen power cord to an outlet.   
   
@@ -72,15 +72,16 @@ You have 10 seconds to make adjustments to the camera before the script closes. 
 _This script records a 10 sec video and then automatically deletes the recording. A 10 s video should not take up much space on the pi, but will if run enough times. Keep in mind that deleted videos get sent to trash and aren’t fully deleted until the computer restarts or the trash is emptied manually._ 
   
 7. Once you have the camera view you need, shut down the pi by going to the menu in the top left corner of the desktop. Scroll down to “Logout”. Select “Shutdown” from the pop up window.  
-_I highly recommend using tape to mark your cage/arena location and avoid moving the camera so you do not have to keep adjusting the camera view while running an experiment._ 
+**Do not disconnect the pi from power before shutting it down. Doing that multiple times may corrupt the OS.**  
+
 
 8. Wait until the pi is fully shut down.  
 
 9. Disconnect the HDMI and USB monitor cords.  
 
-10. The red led will still be on even after it is shutdown, but the green light should be off. Don't forget to turn the pi back on to access it remote when you are ready to start recording!   
-
-
+10. The red led will still be on even after it is shutdown, but the green light should be off. Don't forget to turn the pi back on to access it remote when you are ready to start recording!    
+  
+_I highly recommend using tape to mark your cage/arena location and avoid moving the camera so you do not have to keep adjusting the camera view while running an experiment._ 
 
 
 
