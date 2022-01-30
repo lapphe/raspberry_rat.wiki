@@ -21,7 +21,7 @@ Next, You must add the operating system to your SD card by flashing the OS image
 1. Download the Raspberry Pi imager [here.](https://www.raspberrypi.com/software/)  
 2. Follow installation instructions to install the pi imager on your PC.  
 3. Open the Raspberry Pi imager. Choose the Raspberry pi OS (32-bit) operating system (Debian bullseye with the Raspberry Pi Desktop). This is the recommended option.  
-4. Click "Storage" and choose your SD card. Be sure it is the correct location!  
+4. Click "Storage" and choose your SD card. Be sure to choose the correct location of the SD card!  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage1.png)
 5. Click "Write".  
 6. A warning will pop up explaining that all data on the SD card will be replaced. Click "Yes" to continue.   
@@ -52,7 +52,7 @@ _Before_ connecting the power cord and booting the pi:
 4. Follow prompt to connect to a wifi network.  
   _Note: If you are attempting to connect to a wifi network that requires you to login/authenticate before accessing the network, you may have trouble connecting your pi. Please see the note in the next section for help connecting._   
 
-5. If internet connection was successful, follow prompt to update and check the operating system and applications.  
+5. If internet connection was successful, follow the prompt to update and check the operating system and applications.  
    _Note: This will take several minutes to complete._
 
 ## Troubleshooting network connection  
