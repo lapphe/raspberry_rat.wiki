@@ -62,12 +62,12 @@ Networks requiring authentication using WPA2 enterprise can be more complicated 
   `ifconfig`  
 The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/get_mac.png)   
-  _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi._  
+  _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi. Similarly, if you insert your SD card into a different pi, you will not automatically connect to the iot network because the MAC address has changed. You will need to use the wifi password associated with the new pi's mac address._  
 Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered. To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/network.png)
 
 ## Enable camera
-The default camera stack has recently changed for raspberry pis to the open-source libcamera stack. However, these scripts were written before the switch, so we need to enable the legacy camera option in order for recording scripts to work.  
+The default camera stack has recently changed for raspberry pis to the open-source libcamera stack. However, these scripts were written before the switch, so we need to enable the legacy camera option.  
 1. Open the terminal and type:  
    `sudo raspi-config`  
 2. Use the arrow keys to select "Interface options" and press enter.  
@@ -85,8 +85,8 @@ The default camera stack has recently changed for raspberry pis to the open-sour
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/enable_vnc.png)  
 
 ## Reboot
-Select "Logoff" from raspberry pi menu, then select "Reboot".
-_OR_ 
+Select "Logoff" from raspberry pi menu, then select "Reboot".  
+_OR_   
 Open the terminal and type  
 `sudo reboot`
   
@@ -115,7 +115,7 @@ Some of the scripts create a log file to document the progress of recordings, vi
 The zip file will appear in your Downloads folder.   
 3. Double click the zip folder to see the contents.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/github_zip.png)  
-4. Move all files ending in ".py" to "/home/pi/" home folder, except the "screen_check.py" file which should be moved to the desktop.  
+4. Move all files ending in ".py" to "/home/pi/" home folder: 
    -cloud_upload.py  
    -delete_logs.py  
    -ip.py  
@@ -123,7 +123,8 @@ The zip file will appear in your Downloads folder.
    -screen_check.py  
    -send_log.py  
    -video_recording.py  
-  
+**except the "screen_check.py" file which should be moved to the desktop.** 
+    
 Alternatively, save the files to a flash drive and transfer to your pi. 
  
 # Prepare your pi to be headless
@@ -132,7 +133,7 @@ _This set up process requires that you enable third party access to your email. 
 1. Double click the "ip.py" file to open the script in a programming editor.  
 2. There are a couple places you need to edit the script:  
   
-**line 15:** Replace 'XX' with a unique identifier for this device. It shoudl remain enclosed in single quotation marks This becomes especially helpful when you have many pis you are controlling at once. This is included so you know which pi the ip address is for in the email.  
+**line 15:** Replace 'XX' with a unique identifier for this device. The name should remain enclosed in single quotation marks. Giving pis unique names becomes especially helpful when you have many pis you are controlling at once. The pi identifier is included in the subject line of the email so you know which pi the ip address is for.  
 e.g.  `this_pi = 'Pi_5' #enter the name/number of this pi computer here (helpful if you have multiple pis)` 
   
 **line 23-25:** Similar to above, fill in your email address and password in the appropriate places. The email_user and email_send should be the same address.
@@ -142,7 +143,7 @@ e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
      `email_send = 'hannahs_email@gmail.com' #enter your email address again here`  
 
 3. Save the script. 
-   _Note: your script must be in in "/home/pi" in order to work!_  
+   _Note: your script must be in in "/home/pi/" location in order to work!_  
   
 4. Double check that your email account is set to allow third party access. Access to these settings will vary by email provider. For instance, these permission are disabled by default for gmail and instructions to change that setting can be found [here.](https://support.google.com/accounts/answer/3466521?hl=en)   
   
@@ -150,15 +151,15 @@ e.g. `email_user = 'hannahs_email@gmail.com' #enter your email address here`
   
 6. The ip address can be found in the email attachment. The ip address is in the wlan0 section after the word "inet".  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/ip_email.png)  
-Now that the script is up and running, we need to make a few changes on the pi to tell it to execute the script automatically on start up. 
   
+Now that the script is up and running, we need to make a few changes on the pi to tell it to execute the script automatically on start up.  
 7. Save the script and close the program editor.  
   
 8. In terminal, type   
 `sudo nano /etc/rc.local`  
 and press Enter. This will open a window with some editable text. 
   
-9. Edit the lines at the end of the file exactly as written below. See the image for comparison.   
+9. Edit the end of the file to look exactly as written below. See the image for comparison.   
   
   `sleep 30`  
   `_IP=$(hostname -I) || true`   
@@ -177,7 +178,8 @@ In terminal, type
 `sudo reboot`  
 OR  Menu>Logout>Reboot  
 Check that you receive the email. This can a take a few minutes after the pi is rebooted. 
-
+  
+### Your pi is now set up and ready to record!
 ***
 
 _Pro tip: If you are putting together an army of pis for recording, you can do the above steps once for the first pi, then copy the now-customized image of the operating system from the first pi onto to your pc. Then, use your custom image to flash on to the SD cards for the other pis using a third party utility such as rufus. This can save you a lot of set up time if you have a lot of pis!_ 
