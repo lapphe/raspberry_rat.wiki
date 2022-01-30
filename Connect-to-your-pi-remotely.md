@@ -17,7 +17,7 @@ Pi computers can be accessed remotely, meaning you can control many pis from a s
 
 7. A window with the pi’s desktop should pop up. You now have remote access to the headless pi!
 
-8. If you are using multiple cameras, it is helpful to rename the pis in the VNC viewer with user-friendly names that will make sense to you opposed to default names like to avoid confusion. This can be done by clicking on the desired pi and choosing the ‘Rename’ option.  
+8. If you are using multiple cameras, it is helpful to rename the pis in the VNC viewer with user-friendly names that will make sense to you opposed to the default ip address label. This can be done by clicking on the desired pi and choosing the ‘Rename’ option.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/VNC4.png)  
 
 
