@@ -9,13 +9,15 @@ Insert your SD card into your PC.
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD1.png)  
 - A warning message will pop up tell you that formatting the card will erase all data. Click "OK".  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD2.png)
+Your SD is formatted.   
 
 ### Mac os -coming soon
 
 ## SD cards larger than 32 GB
-Windows does not allow you to format SD cards greater than 32GB using FAT32 partitions, so you will need to use a third party utility to do this. I have used [rufus](https://rufus.ie/en/) in the past for this purpose with no issues. 
+Windows does not allow you to format SD cards greater than 32GB using FAT32 partitions (they default to exFAT, which does not work with the pi OS), so you will need to use a third party utility to do this. I have used [rufus](https://rufus.ie/en/) in the past for this purpose with no issues. 
 
 # Add raspberry pi operating system to the SD card
+Next, You must add the operating system to your SD card by flashing the OS image onto the card. Once it's added, you can use the SD card with your pi.  
 1. Download the Raspberry Pi imager [here.](https://www.raspberrypi.com/software/)  
 2. Follow installation instructions to install the pi imager on your PC.  
 3. Open the Raspberry Pi imager. Choose the Raspberry pi OS (32-bit) operating system (Debian bullseye with the Raspberry Pi Desktop). This is the recommended option.  
@@ -23,7 +25,7 @@ Windows does not allow you to format SD cards greater than 32GB using FAT32 part
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage1.png)
 5. Click "Write".  
 6. A warning will pop up explaining that all data on the SD card will be replaced. Click "Yes" to continue.   
-![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage2.png)  
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/flashimage2.png)  \
   
 # Assemble your pi
 _Before_ connecting the power cord and booting the pi:
