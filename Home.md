@@ -1,5 +1,5 @@
 Welcome to the raspberry_rat wiki!  
-This wiki provides instructions on how to setup raspberry pi's from scratch to record high quality videos for behavioral analysis. Pis are much less expensive than traditional camcorders, are capable of producing HD-quality videos, and have an infrared camera option ideal for behavior research with animals most active in low-light conditions. Because pis are mini-computers, they also have a lot of other capabilities beyond basic video recording that are useful for research. Computer and coding knowledge can be a barrier for some people to start using pis. This wiki is intended as a guide to allow those who have no coding or raspberry pi experience to quickly start using pis for video recording. There is a lot of pi support online and I've done my best to include links to external resources wherever I can.  
+This wiki provides instructions for setting up raspberry pi's from scratch to record high quality videos for behavioral analysis. Pis are much less expensive than traditional camcorders, are capable of producing HD-quality videos, and have an infrared camera option ideal for behavioral research with animals most active in low-light conditions. Because pis are mini-computers, they also have many capabilities beyond basic video recording that are useful for research. Despite these advantages, setting up pis for video recording can be intimidating for those with limited computer and coding knowledge. This wiki is intended as a guide for quickly getting pis set up for video recording for those who have no coding or raspberry pi experience. There is a lot of pi support online and I've done my best to include links to helpful resources wherever I can.  
 Please feel free to reach out with any questions or feedback! 
   
 1. [Materials:](https://github.com/lapphe/raspberry_rat/wiki/Materials-list) A list of everything you need to get started.  
@@ -14,7 +14,7 @@ Please feel free to reach out with any questions or feedback!
   
 6. [Schedule video recordings:](https://github.com/lapphe/raspberry_rat/wiki/Scheduling-video-recordings) Instructions on how to schedule video recordings, cloud, upload, and trash emptying so your pi can collect video data with minimal supervision.   
   
-_Note: These scripts use the legacy Raspicam stack, but I will add new scripts using the new libcamera open-source stack soon!_  
+_Note: These scripts use the legacy Raspicam stack, but I will add new scripts and instructions using the new libcamera open-source stack soon!_  
   
 
   
