@@ -27,7 +27,7 @@ Configure your cloud storage location
 10. It will ask for the service__account_file. Leave blank.  
 11. Type `n` to skip editing the advanced config options.  
 12. Type `y` to use auto config.  
-13. rclone will now attempt to open a browser and prompt you to grant rclone access to you google account. Select your account. On the next page, click "Allow"  
+13. rclone will now attempt to open a browser and prompt you to grant rclone access to your google account. Select your account. On the next page, click "Allow"  
    ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_account.png)  
 14. If all goes well, you should see a page like the one below    
    ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/rclone_success.png)  
