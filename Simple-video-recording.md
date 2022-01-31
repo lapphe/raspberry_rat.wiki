@@ -21,7 +21,7 @@ E.g.  to record subject 20 for 1 minute:
   
   
  Recording notes: 
- * It is always a good idea to check the space left on your pi before starting a recording to make sure you have enough room for the video.  
+ * It is always a good idea to check the space left on your pi before starting a recording to make sure you have enough room for the video. Free space is noted at the bottom of the File explorer.   
  * Videos can be transferred to cloud manually by opening Chromium (blue globe icon at the top of the desktop) internet browser, logging into the cloud storage website, and uploading the video files.  
  * Pi recordings are H264 files, which are pretty large. There is sometimes difficulty uploading larger (e.g. > 40 mins) files to some types of cloud storage. Smaller files are recommended if possible. Alternately, you can remove videos from the pi using a flash drive. H264 files can also be converted to other formats (e.g. mp4, avi). See information on how to do that [here.](https://github.com/lapphe/raspberry_rat/wiki/Record,-convert-to-mp4,-and-upload-to-cloud)  
  * The pi is capable of transferring videos and recording videos at the same time. 
