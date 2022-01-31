@@ -1,14 +1,14 @@
 You will need to purchase several things to get started. Below is a list of materials I used. Of course, you are welcome to make substitutions to meet your needs. 
 
 1. Raspberry pi computer   
-I use the raspberry pi 3B+ models, but other models will work. 3B and later models all have wifi capabilities built-it, but earlier models will require a wifi dongle to connect to wifi networks. Some models come with ethernet ports as well. 
+I use the raspberry pi 3B+ models, but other models will work. 3B and later models all have wifi capabilities built-in. Earlier models will require a wifi dongle to connect to wifi networks. Some models come with ethernet ports as well. 
 
 2. Raspberry Pi Camera Module 2  
-There are two V2 camera options: the regular camera (filters infrared light) or the Raspberry Pi Camera Module 2 NoIR (which does not filter infrared light). Both camera are capable of HD-quality recordings and which camera you should select depends largely on your recording conditions. The NoIR camera allows you to record under infrared light, which is best for recording during the dark phase. It can also record under white light, however the recordings will appear slightly discolored. The normal camera records best under bright white light.   
-There is also a new [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/), which has a infrared filter so is best for white light.  
+There are two V2 camera options: the regular camera (filters infrared light) or the Raspberry Pi Camera Module 2 NoIR (which does not filter infrared light). Both cameras are capable of HD-quality recordings and which camera you should select depends largely on your recording conditions. The NoIR camera allows you to record under infrared light, which is best for recording during the dark phase. It can also record under white light, however the recordings will appear slightly discolored. The normal camera records best under bright white light.   
+There is also a new [Raspberry Pi High Quality Camera](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/), which has a infrared filter so it works best for white light.  
 
 3. Power cord for the raspberry pi  
-Power cords often need to be purchased separately, unless you buy a kit that includes one. There is no physical power button on the pis, so you may want to consider purchasing a power cord that comes with a button switch to control the power so you can easily turn the pi on without having to physically unplug/replug it into the power outlet. All models use a micro USB power supply except for the Model 4 B and Pi 400 which use type C power supply. 
+Power cords often need to be purchased separately, unless you buy a kit that includes one. There is no physical power button on the pis, so you may want to consider purchasing a power cord that comes with a button switch to control the power so you can easily turn the pi on without having to physically unplug/replug it into the power outlet. All models use a micro USB power supply except for the Model 4B and Pi 400, which use type C power supply. 
 
 4. Case for the raspberry pi  
 The pi computer does not come with a case, but there are several options for cases that can be purchased separately. Make sure it is built for your raspberry pi model. I recommend getting one with a place to hold the camera/hole for the lens.
