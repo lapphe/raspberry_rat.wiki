@@ -8,7 +8,7 @@ Insert your SD card into your PC.
 - Select "FAT" under "File System"  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD1.png)  
 - A warning message will pop up tell you that formatting the card will erase all data. Click "OK".  
-![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD2.png)
+![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/formatSD2.png)  
 Your SD is formatted.   
 
 ### Mac os -coming soon
@@ -104,7 +104,7 @@ That's it! After installation, you can empty the trash quickly in terminal using
 
 ## Create a "Logs" folder
 Some of the scripts create a log file to document the progress of recordings, video conversion, or video uploads to the cloud. To be able to create those files, we need to create a "Logs" folder in the "Documents" directory. 
-1. Open the File explorer by clicking the Folder icon on the top on the desktop. 
+1. Open the File explorer by clicking the Folder icon on the top on the desktop.  
 2. Add a folder and rename it "Logs"  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/log_folder.png)  
 
@@ -115,7 +115,7 @@ Some of the scripts create a log file to document the progress of recordings, vi
 The zip file will appear in your Downloads folder.   
 3. Double click the zip folder to see the contents.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/github_zip.png)  
-4. Move all files ending in ".py" to "/home/pi/" home folder: 
+4. Move all files ending in ".py" to "/home/pi/" home folder:  
    -cloud_upload.py  
    -delete_logs.py  
    -ip.py  
