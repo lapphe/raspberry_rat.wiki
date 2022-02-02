@@ -60,8 +60,8 @@ Networks requiring authentication using WPA2 enterprise can be more complicated 
    Another option is to connect to a iot network if one is available. To do this, you may need to first register your device with the institution and supply your pi's MAC address.  
   To find out your device's MAC address, open terminal and type  
   `ifconfig`  
-The MAC address can be found in the "eth0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
-![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/get_mac.png)   
+The MAC address can be found in the "wlan0" section after the word "ether". It is a 12 digit hexadecimal number in the format AA:BB:CC:DD:EE:FF.  
+ 
   _The MAC address is associated with the physical pi hardware rather than the operating system that lives in the SD card. It will not change if you change the SD card for a given pi. Similarly, if you insert your SD card into a different pi, you will not automatically connect to the iot network because the MAC address has changed. You will need to use the wifi password associated with the new pi's mac address._  
 Follow your institution's instructions for connecting your device to the iot network. You may receive a password for the iot network password specific to each device registered. To connect to the iot network, click on the network icon in the top right corner of the screen, select the network from the list of available networks, and enter the password.  
 ![](https://raw.githubusercontent.com/lapphe/raspberry_rat/main/images/network.png)
